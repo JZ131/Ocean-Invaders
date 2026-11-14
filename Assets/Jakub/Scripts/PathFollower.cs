@@ -10,7 +10,7 @@ public enum PathEndAction
 
 /// <summary>
 /// Prowadzi obiekt wzdłuż WavePath. Dodawany w runtime przez WaveManager / FormationMember,
-/// więc nie trzeba go dokładać do prefabów.
+/// więc nie trzeba go dokładać do prefabów. Kierunek patrzenia ryby ustawia FishFacing.
 /// </summary>
 public class PathFollower : MonoBehaviour
 {
@@ -20,16 +20,12 @@ public class PathFollower : MonoBehaviour
     private WavePath path;
     private float speed;
     private float distance;
-    private bool rotate;
-    private float rotationOffset;
     private PathEndAction endAction;
 
-    public void Begin(WavePath path, float speed, bool rotateToMovement, float rotationOffset, PathEndAction endAction)
+    public void Begin(WavePath path, float speed, PathEndAction endAction)
     {
         this.path = path;
         this.speed = speed;
-        this.rotate = rotateToMovement;
-        this.rotationOffset = rotationOffset;
         this.endAction = endAction;
         distance = 0f;
     }
@@ -42,15 +38,7 @@ public class PathFollower : MonoBehaviour
 
         Vector3 target = path.GetPoint(distance);
         target.z = transform.position.z;
-
-        Vector3 delta = target - transform.position;
         transform.position = target;
-
-        if (rotate && delta.sqrMagnitude > 0.000001f)
-        {
-            float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0f, 0f, angle + rotationOffset);
-        }
 
         // zapętlona trasa nie ma końca - ryba krąży, aż zginie
         if (path.ClosedLoop || distance < path.Length) return;

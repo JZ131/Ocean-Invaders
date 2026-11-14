@@ -1,37 +1,81 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// "Środek" formacji. Porusza się na boki (stała prędkość, odbija się od krańców)
-/// i opcjonalnie powoli opada. Ryby (FormationMember) podążają za swoimi slotami względem tego obiektu.
+/// "Środek" grupy ryb (formacji albo grupy ze ścieżki). Stoi w miejscu, dopóki WaveManager
+/// nie wywoła StartMoving - potem jeździ na boki między granicami i opcjonalnie opada.
+/// Ryby (FormationMember) trzymają się swoich slotów względem tego obiektu.
 /// Tworzony w runtime przez WaveManager.
 /// </summary>
 public class FormationController : MonoBehaviour
 {
-    private Vector2 center;
     private float sideSpeed;     // jednostki Unity / s
-    private float sideRange;     // maks. wychylenie od środka w lewo / prawo
     private float descendSpeed;  // jednostki Unity / s w dół
 
-    private float time;
+    private bool moving;
+    private float leftX, rightX; // granice ruchu ŚRODKA grupy
+    private float dir = 1f;
 
-    public void Setup(Vector2 center, float sideSpeed, float sideRange, float descendSpeed)
+    private readonly List<FormationMember> members = new List<FormationMember>();
+
+    /// <summary>Żywe ryby w grupie, w kolejności dodania.</summary>
+    public IReadOnlyList<FormationMember> Members
     {
-        this.center = center;
+        get { members.RemoveAll(m => m == null); return members; }
+    }
+
+    public void Setup(Vector2 center, float sideSpeed, float descendSpeed)
+    {
         this.sideSpeed = sideSpeed;
-        this.sideRange = sideRange;
         this.descendSpeed = descendSpeed;
         transform.position = center;
     }
 
+    public void Register(FormationMember member) => members.Add(member);
+
+    /// <summary>Czy wszystkie żywe ryby doleciały na swoje miejsca.</summary>
+    public bool AllInSlots()
+    {
+        foreach (var m in Members)
+            if (!m.InSlot) return false;
+        return true;
+    }
+
+    /// <summary>Najbardziej wysunięte w lewo / prawo sloty (względem środka grupy).</summary>
+    public void GetSlotExtents(out float minX, out float maxX)
+    {
+        minX = 0f; maxX = 0f;
+        bool first = true;
+        foreach (var m in Members)
+        {
+            float x = m.SlotOffset.x;
+            if (first) { minX = maxX = x; first = false; }
+            else { minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x); }
+        }
+    }
+
+    /// <summary>Start ruchu: środek grupy odbija się między leftX a rightX.</summary>
+    public void StartMoving(float leftX, float rightX)
+    {
+        this.leftX = Mathf.Min(leftX, rightX);
+        this.rightX = Mathf.Max(leftX, rightX);
+        moving = true;
+    }
+
     private void Update()
     {
-        time += Time.deltaTime;
+        if (!moving) return;
 
-        float x = center.x;
-        if (sideRange > 0.001f && sideSpeed > 0.001f)
-            x = center.x - sideRange + Mathf.PingPong(time * sideSpeed, sideRange * 2f);
+        Vector3 p = transform.position;
 
-        float y = center.y - descendSpeed * time;
-        transform.position = new Vector3(x, y, 0f);
+        if (sideSpeed > 0.001f && rightX - leftX > 0.001f)
+        {
+            p.x += dir * sideSpeed * Time.deltaTime;
+            if (p.x >= rightX && dir > 0f) dir = -1f;
+            else if (p.x <= leftX && dir < 0f) dir = 1f;
+        }
+
+        p.y -= descendSpeed * Time.deltaTime;
+        transform.position = p;
     }
 }

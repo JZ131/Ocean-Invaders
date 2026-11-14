@@ -78,6 +78,7 @@ GameObject:
   - component: {fileID: 6203377343068793859}
   - component: {fileID: 2018775101375205715}
   - component: {fileID: 1421868190460392904}
+  - component: {fileID: -5925117187671422176}
   m_Layer: 0
   m_Name: AngelFish
   m_TagString: Enemy
@@ -290,6 +291,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-5925117187671422176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3596378848932740047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a9f43ab7f91f424d92d11b86675dac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishFacing
+  facesRightByDefault: 0
+  method: 0
+  spriteRenderer: {fileID: 0}
+  visual: {fileID: 0}
+  minSpeed: 0.2
 --- !u!1 &5050535619151076906
 GameObject:
   m_ObjectHideFlags: 0

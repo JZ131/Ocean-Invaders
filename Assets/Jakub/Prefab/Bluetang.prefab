@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 790599311659153927}
   - component: {fileID: 5232695537557248766}
   - component: {fileID: 8833083790942211801}
+  - component: {fileID: 1893427773797165680}
   m_Layer: 0
   m_Name: Bluetang
   m_TagString: Enemy
@@ -272,7 +273,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   data: {fileID: 11400000, guid: 74a280d838387744aad4425e27aa7f03, type: 2}
-  pickupPrefab: {fileID: 4382533157273347940, guid: 472c7a070b64fe249a96e2904caa548d, type: 3}
   spriteRenderer: {fileID: 0}
   hitFlashTime: 0.08
 --- !u!114 &790599311659153927
@@ -338,6 +338,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1893427773797165680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6331133216518036933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a9f43ab7f91f424d92d11b86675dac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishFacing
+  facesRightByDefault: 1
+  method: 0
+  spriteRenderer: {fileID: 0}
+  visual: {fileID: 0}
+  minSpeed: 0.2
 --- !u!1 &9184764936566027031
 GameObject:
   m_ObjectHideFlags: 0

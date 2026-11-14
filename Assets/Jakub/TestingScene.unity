@@ -764,20 +764,25 @@ MonoBehaviour:
     order: 0
     spawnDelay: 0
     mode: 2
-    path: {fileID: 0}
+    path: {fileID: 511389724}
     pathEnd: 0
+    groupBounceOnScreen: 0
     entryPath: {fileID: 0}
     columns: 5
     spacingX: 3
     spacingY: 3
-    formationTopCenter: {x: 0, y: 20}
-    sideSpeed: 1
-    sideRange: 5
-    descendSpeed: 1
+    formationTopCenter: {x: 0, y: 10}
     slotFlySpeed: 2
-    pathSpeed: 1
-    rotateToMovement: 1
-    rotationOffset: 180
+    sideSpeed: 2
+    bounceOffScreenEdges: 1
+    edgeMargin: 0.6
+    sideRange: 5
+    descendSpeed: 0.1
+    formationDuration: 120
+    formationEnd: 0
+    diveSpeed: 10
+    endStagger: 0
+    pathSpeed: 5
   - waveName: Fala 2
     enemies:
     - prefab: {fileID: 6700718128185616990, guid: d1cd30b7fd12b194583bf32aea0f3ec3, type: 3}
@@ -785,25 +790,33 @@ MonoBehaviour:
     - prefab: {fileID: 3596378848932740047, guid: 91868b4309e681c4280e3fc4bb4b238e, type: 3}
       count: 5
     order: 0
-    spawnDelay: 2
-    mode: 2
-    path: {fileID: 0}
+    spawnDelay: 3
+    mode: 1
+    path: {fileID: 511389724}
     pathEnd: 1
+    groupBounceOnScreen: 0
     entryPath: {fileID: 0}
     columns: 5
     spacingX: 3
     spacingY: 3
     formationTopCenter: {x: 0, y: 20}
+    slotFlySpeed: 2
     sideSpeed: 1
+    bounceOffScreenEdges: 0
+    edgeMargin: 0.6
     sideRange: 5
     descendSpeed: 1
-    slotFlySpeed: 2
+    formationDuration: 0
+    formationEnd: 0
+    diveSpeed: 10
+    endStagger: 0.05
     pathSpeed: 1
-    rotateToMovement: 1
-    rotationOffset: 0
   timeBetweenWaves: 3
   spawnY: 13
+  despawnY: -7
   randomSpawnHalfWidth: 8
+  onScreenInset: 0.4
+  cam: {fileID: 0}
 --- !u!1 &1084794165
 GameObject:
   m_ObjectHideFlags: 0
@@ -1021,7 +1034,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 19
+  orthographic size: 13
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1301,6 +1314,63 @@ MonoBehaviour:
   closedLoop: 0
   samplesPerSegment: 12
   gizmoColor: {r: 0.014775515, g: 1, b: 0, a: 1}
+--- !u!1001 &4454726065636847901
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4243101556349265033, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_Name
+      value: Jellyfish
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595947845423217707, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 79476c6bea4b178448fc81bc0be77228, type: 3}
 --- !u!1001 &8325128960342212389
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1315,11 +1385,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2152271225881073999, guid: c4adc243f7f3c764da70d2be5f3ffaa0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 4.26
+      value: 4.2937202
       objectReference: {fileID: 0}
     - target: {fileID: 2152271225881073999, guid: c4adc243f7f3c764da70d2be5f3ffaa0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.13795117
+      value: 0.0436
       objectReference: {fileID: 0}
     - target: {fileID: 2152271225881073999, guid: c4adc243f7f3c764da70d2be5f3ffaa0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1376,3 +1446,4 @@ SceneRoots:
   - {fileID: 792540465}
   - {fileID: 511389725}
   - {fileID: 1874013349}
+  - {fileID: 4454726065636847901}
