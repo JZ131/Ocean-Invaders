@@ -760,11 +760,11 @@ MonoBehaviour:
   - waveName: Fala 1
     enemies:
     - prefab: {fileID: 6700718128185616990, guid: d1cd30b7fd12b194583bf32aea0f3ec3, type: 3}
-      count: 10
+      count: 15
     order: 0
-    spawnDelay: 2
-    mode: 1
-    path: {fileID: 511389724}
+    spawnDelay: 0
+    mode: 2
+    path: {fileID: 0}
     pathEnd: 0
     entryPath: {fileID: 0}
     columns: 5
@@ -789,7 +789,7 @@ MonoBehaviour:
     mode: 2
     path: {fileID: 0}
     pathEnd: 1
-    entryPath: {fileID: 1874013350}
+    entryPath: {fileID: 0}
     columns: 5
     spacingX: 3
     spacingY: 3
