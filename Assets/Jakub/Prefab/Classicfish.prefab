@@ -301,7 +301,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   data: {fileID: 11400000, guid: 20a15e6a2abd38f499253d4b31ec74ca, type: 2}
-  pickupPrefab: {fileID: 4382533157273347940, guid: 472c7a070b64fe249a96e2904caa548d, type: 3}
   spriteRenderer: {fileID: 0}
   hitFlashTime: 0.08
 --- !u!95 &1117425226173746041

@@ -155,7 +155,7 @@ SpriteRenderer:
   m_MaskInteraction: 0
   m_Sprite: {fileID: 8703236811659219348, guid: 6d5bd670ad6c1604b89a29f2dc3ef47e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 0.2, y: 0.2}
@@ -241,7 +241,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   data: {fileID: 11400000, guid: 64b213a3ce86967489d9869888a56a6e, type: 2}
-  pickupPrefab: {fileID: 4382533157273347940, guid: 472c7a070b64fe249a96e2904caa548d, type: 3}
   spriteRenderer: {fileID: 8889529579024104426}
   hitFlashTime: 0.08
 --- !u!114 &2018775101375205715
