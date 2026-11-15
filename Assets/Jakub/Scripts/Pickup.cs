@@ -3,16 +3,12 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class Pickup : MonoBehaviour
 {
-    [SerializeField] private PickupData data;            // opcjonalnie: do testów bezpośrednio na prefabie
+    [SerializeField] private PickupData data;            // dane pickupa (typ, wartość, czas efektu)
     [SerializeField] private float destroyBelowY = -8f;  // dopasujcie do wysokości planszy
 
     public PickupData Data => data;
 
-    /// <summary>Wywoływane przez Enemy zaraz po Instantiate.</summary>
-    public void Init(PickupData newData)
-    {
-        data = newData;
-    }
+    private bool collected;
 
     private void Update()
     {
@@ -22,13 +18,19 @@ public class Pickup : MonoBehaviour
         if (transform.position.y < destroyBelowY) Destroy(gameObject);
     }
 
+    /// <summary>Zbiera pickup (gracz przez zderzenie albo testowe kliknięcie).</summary>
+    public void CollectBy(IPickupCollector collector)
+    {
+        if (collected || data == null || collector == null) return;
+        collected = true;   // nie da się zebrać dwa razy w tej samej klatce
+
+        collector.Collect(data);
+        Destroy(gameObject);
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (data == null) return;
         if (other.TryGetComponent(out IPickupCollector collector))
-        {
-            collector.Collect(data);
-            Destroy(gameObject);
-        }
+            CollectBy(collector);
     }
 }

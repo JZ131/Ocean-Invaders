@@ -170,5 +170,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31a31ee3708381a449c46b0839e850ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
-  data: {fileID: 11400000, guid: 7994219859055be4da05a19b831f51ea, type: 2}
+  data: {fileID: 11400000, guid: 5e62f1991b2f5914e9703abf016d6710, type: 2}
   destroyBelowY: -8
