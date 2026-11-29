@@ -15,6 +15,9 @@ MonoBehaviour:
   displayName: Rekin
   maxHealth: 10
   contactDamage: 6
+  hitSound: {fileID: 8300000, guid: 20651f0a2dfb86548a3ae2555d13693f, type: 3}
+  deathSound: {fileID: 8300000, guid: 4041d89cc3aac5f4e86ab480d96d76a3, type: 3}
+  soundVolume: 1
   drops:
   - pickupPrefab: {fileID: 4382533157273347940, guid: 0583ec9c4f1f3b24caf30f6d12491b9b, type: 3}
     chance: 1

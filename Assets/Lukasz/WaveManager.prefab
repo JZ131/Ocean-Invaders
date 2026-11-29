@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8395506045359928738}
+  - component: {fileID: 4409868290441107367}
   m_Layer: 0
   m_Name: WaveManager
   m_TagString: Untagged
@@ -31,3 +32,79 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4409868290441107367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8110020316585424983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a952a04e4ebe9314684a19fa2b73bf56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveManager
+  waves:
+  - waveName: Fala 1
+    enemies:
+    - prefab: {fileID: 6700718128185616990, guid: d1cd30b7fd12b194583bf32aea0f3ec3, type: 3}
+      count: 15
+    order: 0
+    spawnDelay: 0
+    mode: 2
+    path: {fileID: 0}
+    pathEnd: 0
+    groupBounceOnScreen: 0
+    entryPath: {fileID: 0}
+    columns: 5
+    spacingX: 3
+    spacingY: 3
+    formationTopCenter: {x: 0, y: 10}
+    slotFlySpeed: 2
+    sideSpeed: 2
+    bounceOffScreenEdges: 1
+    edgeMargin: 0.6
+    sideRange: 5
+    descendSpeed: 0.1
+    formationDuration: 120
+    formationEnd: 0
+    diveSpeed: 10
+    endStagger: 0
+    pathSpeed: 5
+  - waveName: Fala 2
+    enemies:
+    - prefab: {fileID: 6700718128185616990, guid: d1cd30b7fd12b194583bf32aea0f3ec3, type: 3}
+      count: 10
+    - prefab: {fileID: 3596378848932740047, guid: 91868b4309e681c4280e3fc4bb4b238e, type: 3}
+      count: 5
+    order: 0
+    spawnDelay: 1
+    mode: 1
+    path: {fileID: 0}
+    pathEnd: 1
+    groupBounceOnScreen: 0
+    entryPath: {fileID: 0}
+    columns: 5
+    spacingX: 3
+    spacingY: 3
+    formationTopCenter: {x: 0, y: 20}
+    slotFlySpeed: 2
+    sideSpeed: 1
+    bounceOffScreenEdges: 0
+    edgeMargin: 0.6
+    sideRange: 5
+    descendSpeed: 1
+    formationDuration: 0
+    formationEnd: 0
+    diveSpeed: 10
+    endStagger: 0.05
+    pathSpeed: 5
+  timeBetweenWaves: 3
+  spawnY: 13
+  despawnY: -7
+  randomSpawnHalfWidth: 8
+  onScreenInset: 0.4
+  cam: {fileID: 0}
+  waveStartSound: {fileID: 8300000, guid: 021d9b46b40dee845a0affc036a79dfa, type: 3}
+  waveStartVolume: 0.707
+  delayAfterWaveSound: 0.5

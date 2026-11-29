@@ -59,6 +59,8 @@ public class Wave
     public Vector2 formationTopCenter = new Vector2(0f, 3.5f);
     [Tooltip("Prędkość lotu ryby do swojego miejsca w siatce.")]
     public float slotFlySpeed = 6f;
+    [Tooltip("Pierwsze ryby zajmują dolny rząd, kolejne coraz wyższe. Odznaczone = od górnego rzędu w dół.")]
+    public bool fillFromBottom = true;
 
     [Header("Ruch grupy (Formation i Path z Group Bounce)")]
     [Tooltip("Prędkość ruchu grupy na boki (jednostki/s). 0 = stoi w miejscu.")]
@@ -98,6 +100,15 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float onScreenInset = 0.4f;
     [SerializeField] private Camera cam;                        // do krawędzi ekranu; puste = Camera.main
 
+    [Header("Dźwięk")]
+    [SerializeField] private AudioClip waveStartSound;          // nadchodząca nowa fala
+    [SerializeField, Range(0f, 1f)] private float waveStartVolume = 1f;
+    [Tooltip("Ile sekund po dźwięku zaczynają się pojawiać ryby.")]
+    [SerializeField] private float delayAfterWaveSound = 0.5f;
+
+    /// <summary>Rusza fala o podanym indeksie (od 0) - np. do napisu "Fala 2" na ekranie.</summary>
+    public event Action<int> WaveStarted;
+
     /// <summary>Wszystkie fale pokonane - podłącz tu ekran ulepszeń.</summary>
     public event Action AllWavesCompleted;
 
@@ -120,6 +131,14 @@ public class WaveManager : MonoBehaviour
         for (int i = 0; i < waves.Count; i++)
         {
             Wave wave = waves[i];
+
+            WaveStarted?.Invoke(i);
+            if (waveStartSound != null)
+            {
+                AudioManager.PlaySfx(waveStartSound, waveStartVolume);
+                if (delayAfterWaveSound > 0f) yield return new WaitForSeconds(delayAfterWaveSound);
+            }
+
             yield return SpawnWave(wave);
 
             groupRoutine = StartCoroutine(GroupPhase(wave));
@@ -225,12 +244,17 @@ public class WaveManager : MonoBehaviour
     private Vector2 SlotOffset(Wave wave, int index, int total)
     {
         int columns = Mathf.Max(1, wave.columns);
-        int row = index / columns;
+        int rows = Mathf.CeilToInt(total / (float)columns);
+
+        int fillRow = index / columns;   // który rząd w kolejności zapełniania
         int col = index % columns;
-        int inRow = Mathf.Min(columns, total - row * columns);
+        int inRow = Mathf.Min(columns, total - fillRow * columns);   // niepełny jest ostatnio zapełniany rząd
+
+        // rząd liczony od góry: przy fillFromBottom pierwszy zapełniany jest najniższy
+        int rowFromTop = wave.fillFromBottom ? rows - 1 - fillRow : fillRow;
 
         float x = (col - (inRow - 1) / 2f) * wave.spacingX;
-        float y = -row * wave.spacingY;
+        float y = -rowFromTop * wave.spacingY;
         return new Vector2(x, y);
     }
 

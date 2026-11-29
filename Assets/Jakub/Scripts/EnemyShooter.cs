@@ -14,6 +14,10 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] private float fireInterval = 2.5f;    // średni czas między strzałami (s)
     [SerializeField, Range(0f, 1f)] private float intervalJitter = 0.3f;  // losowe odchylenie, żeby ryby nie strzelały równo
 
+    [Header("Dźwięk")]
+    [SerializeField] private AudioClip shootSound;          // puszczenie bańki
+    [SerializeField, Range(0f, 1f)] private float shootVolume = 0.7f;
+
     private float timer;
 
     private void OnEnable()
@@ -39,5 +43,6 @@ public class EnemyShooter : MonoBehaviour
         Vector3 pos = firePoint != null ? firePoint.position : transform.position;
         EnemyProjectile p = Instantiate(projectilePrefab, pos, Quaternion.identity);
         p.Init(projectileDamage, projectileSpeed);   // domyślnie w dół
+        AudioManager.PlaySfx(shootSound, shootVolume);
     }
 }

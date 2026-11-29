@@ -21,4 +21,9 @@ public class PickupData : ScriptableObject
     public float duration = 5f;
 
     public float fallSpeed = 2f;
+
+    [Header("Dźwięk")]
+    [Tooltip("Gra przy zebraniu. Może być inny dla punktów, tarczy, specjala...")]
+    public AudioClip collectSound;
+    [Range(0f, 1f)] public float collectVolume = 0.8f;
 }

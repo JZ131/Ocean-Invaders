@@ -16,5 +16,6 @@ MonoBehaviour:
   type: 2
   value: 10
   duration: 5
-  sprite: {fileID: 5169285178913470328, guid: ec79df3ce1258f948a4529b1023e925e, type: 3}
   fallSpeed: 4
+  collectSound: {fileID: 8300000, guid: e120fe56b2f82234a8413077dbed8aae, type: 3}
+  collectVolume: 0.8

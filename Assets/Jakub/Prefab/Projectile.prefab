@@ -171,3 +171,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   lifetime: 6
+  popSound: {fileID: 8300000, guid: 007cebbd958b05c459f1365af35f0878, type: 3}
+  popVolume: 0.8
+  popOnLifetimeEnd: 0

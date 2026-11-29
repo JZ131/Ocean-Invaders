@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 908e8fee1ff5068439a9117a0d6337d0, type: 3}
+  m_Name: OctopusData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: "O\u015Bmiornica"
+  maxHealth: 100
+  contactDamage: 5
+  hitSound: {fileID: 0}
+  deathSound: {fileID: 0}
+  soundVolume: 1
+  drops:
+  - pickupPrefab: {fileID: 4382533157273347940, guid: 0583ec9c4f1f3b24caf30f6d12491b9b, type: 3}
+    chance: 1
+  - pickupPrefab: {fileID: 4382533157273347940, guid: de634564d1460ab4bafe2f65b3011b8a, type: 3}
+    chance: 1
+  - pickupPrefab: {fileID: 4382533157273347940, guid: de634564d1460ab4bafe2f65b3011b8a, type: 3}
+    chance: 1
+  - pickupPrefab: {fileID: 4382533157273347940, guid: 0583ec9c4f1f3b24caf30f6d12491b9b, type: 3}
+    chance: 1
+  - pickupPrefab: {fileID: 4382533157273347940, guid: 0583ec9c4f1f3b24caf30f6d12491b9b, type: 3}
+    chance: 1
+  - pickupPrefab: {fileID: 4382533157273347940, guid: 0583ec9c4f1f3b24caf30f6d12491b9b, type: 3}
+    chance: 1

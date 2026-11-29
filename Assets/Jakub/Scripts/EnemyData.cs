@@ -22,6 +22,13 @@ public class EnemyData : ScriptableObject
     [Min(1)] public int maxHealth = 1;
     [Min(0)] public int contactDamage = 1;   // obrażenia przy zderzeniu z łodzią
 
+    [Header("Dźwięki")]
+    [Tooltip("Gdy ryba dostaje obrażenia.")]
+    public AudioClip hitSound;
+    [Tooltip("Gdy ryba ginie. Puste = zagra Hit Sound.")]
+    public AudioClip deathSound;
+    [Range(0f, 1f)] public float soundVolume = 1f;
+
     [Header("Drop")]
     [Tooltip("Każdy wpis losowany niezależnie. Mocniejszy wróg = pickup z większą wartością.")]
     public List<DropEntry> drops = new List<DropEntry>();

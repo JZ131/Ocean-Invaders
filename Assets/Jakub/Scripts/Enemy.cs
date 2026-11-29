@@ -31,7 +31,15 @@ public class Enemy : MonoBehaviour, IDamageable
         if (CurrentHealth <= 0) return;
 
         CurrentHealth -= amount;
-        if (CurrentHealth <= 0) { Die(); return; }
+        if (CurrentHealth <= 0)
+        {
+            if (data != null)
+                AudioManager.PlaySfx(data.deathSound != null ? data.deathSound : data.hitSound, data.soundVolume);
+            Die();
+            return;
+        }
+
+        if (data != null) AudioManager.PlaySfx(data.hitSound, data.soundVolume);
 
         if (spriteRenderer != null)
         {

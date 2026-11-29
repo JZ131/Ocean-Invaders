@@ -25,6 +25,7 @@ public class Pickup : MonoBehaviour
         collected = true;   // nie da się zebrać dwa razy w tej samej klatce
 
         collector.Collect(data);
+        AudioManager.PlaySfx(data.collectSound, data.collectVolume);
         Destroy(gameObject);
     }
 
