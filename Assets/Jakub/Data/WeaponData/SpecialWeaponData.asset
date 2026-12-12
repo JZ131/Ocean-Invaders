@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f3487ba7f6a8e64daa7a7edb0fa8405, type: 3}
+  m_Name: SpecialWeaponData
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Specjalny atak
+  weaponIcon: {fileID: 0}
+  projectilePrefab: {fileID: 6764809268933365722, guid: 6e76b15957b3c5e4ba515906c58eb581, type: 3}
+  fireRate: 1.6
+  damage: 10
+  projectileSpeed: 12
+  projectileCount: 5
+  spreadAngle: 25
+  shootSound: {fileID: 8300000, guid: e120fe56b2f82234a8413077dbed8aae, type: 3}

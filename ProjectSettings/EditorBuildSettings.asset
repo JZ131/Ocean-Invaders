@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/MainMenu.unity
     guid: bbdfe89fe0952ba44ab06592fd985e92
   - enabled: 1
-    path: Assets/Jakub/TestingScene.unity
+    path: Assets/Jakub/Level1.unity
     guid: de9cd6e4da431f748ace1acec16de690
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity

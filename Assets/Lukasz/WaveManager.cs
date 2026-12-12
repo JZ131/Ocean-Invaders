@@ -5,7 +5,7 @@ using UnityEngine;
 
 public enum WaveMode
 {
-    Random,     // losowa pozycja na górze, ruch robi sam prefab
+    Random,     // ryby wpływają z góry i pływają losowo po ekranie (np. bossowie)
     Path,       // każda ryba leci po narysowanej ścieżce (WavePath)
     Formation   // siatka jak w Chicken Invaders (opcjonalnie wejście po ścieżce)
 }
@@ -74,8 +74,19 @@ public class Wave
     [Tooltip("Jak szybko grupa opada w dół podczas odbijania (jednostki/s). 0 = nie opada.")]
     public float descendSpeed = 0f;
 
-    [Header("Koniec grupy")]
-    [Tooltip("Po ilu sekundach od rozpoczęcia odbijania grupa się kończy. 0 = trwa, aż wszystkie zginą.")]
+    [Header("Random (tylko tryb Random)")]
+    [Tooltip("Prędkość pływania (jednostki/s). Każda ryba dostaje lekko losową wartość wokół tej.")]
+    public float swimSpeed = 2.5f;
+    [Tooltip("Jaką część ekranu (licząc od góry) ryby wykorzystują do pływania. 1 = cały ekran.")]
+    [Range(0.1f, 1f)] public float swimAreaHeight = 0.6f;
+    [Tooltip("Odstęp obszaru pływania od krawędzi ekranu. Dla dużych ryb (bossów) zwiększ.")]
+    public float swimMargin = 1f;
+    [Tooltip("Krótka przerwa po dopłynięciu do punktu (losowo między min a max, w sekundach).")]
+    [Min(0f)] public float swimPauseMin = 0.3f;
+    [Min(0f)] public float swimPauseMax = 1.2f;
+
+    [Header("Koniec grupy (Formation, Path z Group Bounce, Random)")]
+    [Tooltip("Po ilu sekundach od rozpoczęcia odbijania (Random: od wypuszczenia ostatniej ryby) fala się kończy. 0 = trwa, aż wszystkie zginą.")]
     [Min(0f)] public float formationDuration = 0f;
     public FormationEndAction formationEnd = FormationEndAction.DiveDown;
     [Tooltip("Prędkość odpływu w dół (DiveDown).")]
@@ -95,7 +106,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float timeBetweenWaves = 1f;
     [SerializeField] private float spawnY = 6f;                 // wysokość spawnu nad ekranem
     [SerializeField] private float despawnY = -7f;              // poniżej tej wysokości nurkujące ryby znikają
-    [SerializeField] private float randomSpawnHalfWidth = 8f;   // tryb Random: losowy X z zakresu -/+ tej wartości
+    [SerializeField] private float randomSpawnHalfWidth = 8f;   // tryb Random bez kamery ortograficznej: zakres X -/+ tej wartości
     [Tooltip("Jak głęboko ryba musi wpłynąć w ekran, żeby liczyła się jako 'na ekranie' (Group Bounce).")]
     [SerializeField] private float onScreenInset = 0.4f;
     [SerializeField] private Camera cam;                        // do krawędzi ekranu; puste = Camera.main
@@ -224,10 +235,20 @@ public class WaveManager : MonoBehaviour
             case WaveMode.Formation:
                 Vector2 slot = SlotOffset(wave, index, total);
 
-                // start: początek trasy wejścia, a bez niej - nad ekranem, nad swoim slotem
-                Vector3 start = wave.entryPath != null
-                    ? wave.entryPath.GetPoint(0f)
-                    : new Vector3(wave.formationTopCenter.x + slot.x, spawnY, 0f);
+                // start: początek trasy wejścia, a bez niej - nad ekranem, już w kształcie siatki
+                // (cała siatka przesunięta w górę tak, żeby jej najniższy rząd startował na spawnY)
+                Vector3 start;
+                if (wave.entryPath != null)
+                {
+                    start = wave.entryPath.GetPoint(0f);
+                }
+                else
+                {
+                    int rows = Mathf.CeilToInt(total / (float)Mathf.Max(1, wave.columns));
+                    float lowestRowY = wave.formationTopCenter.y - (rows - 1) * wave.spacingY;
+                    float lift = Mathf.Max(0f, spawnY - lowestRowY);
+                    start = new Vector3(wave.formationTopCenter.x + slot.x, wave.formationTopCenter.y + slot.y + lift, 0f);
+                }
 
                 GameObject f = Instantiate(prefab, start, Quaternion.identity);
                 f.AddComponent<FormationMember>().Setup(currentGroup, slot, wave.slotFlySpeed,
@@ -235,9 +256,12 @@ public class WaveManager : MonoBehaviour
                 return f;
         }
 
-        // Random
-        Vector2 pos = new Vector2(UnityEngine.Random.Range(-randomSpawnHalfWidth, randomSpawnHalfWidth), spawnY);
-        return Instantiate(prefab, pos, Quaternion.identity);
+        // Random: wpływa z góry nad losowym miejscem obszaru i pływa po nim losowo
+        Rect area = SwimArea(wave);
+        Vector2 pos = new Vector2(UnityEngine.Random.Range(area.xMin, area.xMax), spawnY);
+        GameObject r = Instantiate(prefab, pos, Quaternion.identity);
+        r.AddComponent<RandomSwimmer>().Setup(area, wave.swimSpeed, wave.swimPauseMin, wave.swimPauseMax);
+        return r;
     }
 
     /// <summary>Slot w siatce: rzędy od góry, ostatni (niepełny) rząd wyśrodkowany.</summary>
@@ -289,9 +313,15 @@ public class WaveManager : MonoBehaviour
 
             currentGroup = GroupFromPathFish(wave);
         }
+        else if (wave.mode == WaveMode.Random)
+        {
+            // ryby pływają same; tu tylko (opcjonalnie) kończymy falę po czasie
+            if (wave.formationDuration > 0f) yield return EndRandomAfter(wave);
+            yield break;
+        }
         else
         {
-            yield break;   // Random albo Path bez odbijania - nic do zrobienia
+            yield break;   // Path bez odbijania - nic do zrobienia
         }
 
         MoveGroup(wave, currentGroup);
@@ -361,6 +391,48 @@ public class WaveManager : MonoBehaviour
 
             if (wave.endStagger > 0f) yield return new WaitForSeconds(wave.endStagger);
         }
+    }
+
+    private IEnumerator EndRandomAfter(Wave wave)
+    {
+        yield return new WaitForSeconds(wave.formationDuration);
+
+        // kopia listy, bo ryby znikają w trakcie pętli
+        var fish = new List<GameObject>(alive);
+        foreach (var go in fish)
+        {
+            if (go == null) continue;
+            var swimmer = go.GetComponent<RandomSwimmer>();
+            if (swimmer == null) continue;
+
+            if (wave.formationEnd == FormationEndAction.DiveDown) swimmer.Dive(wave.diveSpeed, despawnY);
+            else swimmer.Vanish();
+
+            if (wave.endStagger > 0f) yield return new WaitForSeconds(wave.endStagger);
+        }
+    }
+
+    /// <summary>Obszar pływania w trybie Random: górna część ekranu z marginesem.</summary>
+    private Rect SwimArea(Wave wave)
+    {
+        if (cam == null || !cam.orthographic)
+        {
+            // bez kamery ortograficznej: szerokość z randomSpawnHalfWidth, pas pod spawnem
+            return Rect.MinMaxRect(-randomSpawnHalfWidth, spawnY - 6f, randomSpawnHalfWidth, spawnY - 1f);
+        }
+
+        Vector2 c = cam.transform.position;
+        float halfH = cam.orthographicSize;
+        float halfW = halfH * cam.aspect;
+
+        float xMin = c.x - halfW + wave.swimMargin;
+        float xMax = c.x + halfW - wave.swimMargin;
+        float yMax = c.y + halfH - wave.swimMargin;
+        float yMin = c.y + halfH - 2f * halfH * wave.swimAreaHeight + wave.swimMargin;
+
+        if (xMin > xMax) xMin = xMax = c.x;
+        if (yMin > yMax) yMin = yMax = (yMin + yMax) * 0.5f;
+        return Rect.MinMaxRect(xMin, yMin, xMax, yMax);
     }
 
     private bool IsOnScreen(GameObject go)

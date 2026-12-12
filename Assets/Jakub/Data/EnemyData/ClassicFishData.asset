@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ClassicFishData
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   displayName: Ryba
-  maxHealth: 1
+  maxHealth: 2
   contactDamage: 1
   hitSound: {fileID: 8300000, guid: 20651f0a2dfb86548a3ae2555d13693f, type: 3}
   deathSound: {fileID: 0}

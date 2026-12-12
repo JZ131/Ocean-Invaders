@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SharkData
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   displayName: Rekin
-  maxHealth: 10
-  contactDamage: 6
+  maxHealth: 60
+  contactDamage: 2
   hitSound: {fileID: 8300000, guid: 20651f0a2dfb86548a3ae2555d13693f, type: 3}
   deathSound: {fileID: 8300000, guid: 4041d89cc3aac5f4e86ab480d96d76a3, type: 3}
   soundVolume: 1
@@ -25,3 +25,5 @@ MonoBehaviour:
     chance: 0.199
   - pickupPrefab: {fileID: 4382533157273347940, guid: 8c065b9d37bbc8b47a475e099effd9b0, type: 3}
     chance: 0.379
+  - pickupPrefab: {fileID: 4382533157273347940, guid: 0583ec9c4f1f3b24caf30f6d12491b9b, type: 3}
+    chance: 1

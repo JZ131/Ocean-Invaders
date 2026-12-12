@@ -1234,6 +1234,7 @@ GameObject:
   - component: {fileID: 2012242481753812500}
   - component: {fileID: 6259915030944069190}
   - component: {fileID: 2541144804766530958}
+  - component: {fileID: 7621834869878074580}
   m_Layer: 0
   m_Name: Octopus_108_0
   m_TagString: Untagged
@@ -1254,6 +1255,7 @@ Transform:
   m_LocalScale: {x: 8.77, y: 8.77, z: 8.77}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 4662558049401637213}
   - {fileID: 3255443840418937703}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1409,12 +1411,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
   projectilePrefab: {fileID: 2557606863277180153, guid: 535bbb603843c2948a56fe69db5bb217, type: 3}
-  firePoint: {fileID: 0}
-  projectileDamage: 5
+  firePoint: {fileID: 4662558049401637213}
+  projectileDamage: 2
   projectileSpeed: 4
-  fireInterval: 2.5
+  fireInterval: 1.5
   intervalJitter: 0.3
-  shootSound: {fileID: 0}
+  shootSound: {fileID: 8300000, guid: 20651f0a2dfb86548a3ae2555d13693f, type: 3}
   shootVolume: 0.7
 --- !u!114 &6259915030944069190
 MonoBehaviour:
@@ -1523,6 +1525,28 @@ MonoBehaviour:
   m_AlwaysUpdate: 1
   m_AutoRebind: 0
   m_BoundsMode: 0
+--- !u!95 &7621834869878074580
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4926318062695190809}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c5110d42100f4e641a43a649fed68b12, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4927100768631417033
 GameObject:
   m_ObjectHideFlags: 0
@@ -2352,6 +2376,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1278250204936527360}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8708245054957227118
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4662558049401637213}
+  m_Layer: 0
+  m_Name: ShotPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4662558049401637213
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8708245054957227118}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.019, y: -0.413, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5629625118004826919}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8833363672804278407
 GameObject:

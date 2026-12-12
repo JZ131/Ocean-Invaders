@@ -15,9 +15,9 @@ MonoBehaviour:
   weaponName: "Podstawowe Dzia\u0142ko"
   weaponIcon: {fileID: 0}
   projectilePrefab: {fileID: 6764809268933365722, guid: 79b97a4fd8f5a824e8bc59956dde284f, type: 3}
-  fireRate: 0.8
+  fireRate: 1
   damage: 1
   projectileSpeed: 12
-  projectileCount: 3
+  projectileCount: 1
   spreadAngle: 30
-  shootSound: {fileID: 0}
+  shootSound: {fileID: 8300000, guid: e120fe56b2f82234a8413077dbed8aae, type: 3}
