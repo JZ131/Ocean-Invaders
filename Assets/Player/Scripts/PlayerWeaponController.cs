@@ -1,4 +1,7 @@
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 public class PlayerWeaponController : MonoBehaviour
 {
@@ -11,10 +14,18 @@ public class PlayerWeaponController : MonoBehaviour
     [Header("Punkty wystrza³u")]
     public Transform[] firePoints;
 
+    [Header("Atak specjalny (pickup SpecialAttack)")]
+    [Tooltip("Broñ, na któr¹ gracz prze³¹cza siê na czas pickupa.")]
+    public WeaponData specialWeapon;
+
     [Header("Audio (opcjonalne)")]
     public AudioSource audioSource;
 
     private float nextFireTime;
+    private float specialTimer;
+    private WeaponData weaponBeforeSpecial;
+
+    public bool IsSpecialActive => specialTimer > 0f;
 
     private void Start()
     {
@@ -31,13 +42,14 @@ public class PlayerWeaponController : MonoBehaviour
 
     private void Update()
     {
+        UpdateSpecial();
         HandleWeaponSwitchInput();
         HandleShootingInput();
     }
 
     private void HandleShootingInput()
     {
-        bool isFirePressed = Input.GetKey(KeyCode.Space) || Input.GetMouseButton(0);
+        bool isFirePressed = IsFireHeld();
 
         if (isFirePressed && Time.time >= nextFireTime)
         {
@@ -54,9 +66,10 @@ public class PlayerWeaponController : MonoBehaviour
 
         for (int i = 0; i < availableWeapons.Length && i < 9; i++)
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i))
+            if (NumberKeyPressed(i))
             {
-                ChangeWeapon(availableWeapons[i]);
+                if (IsSpecialActive) weaponBeforeSpecial = availableWeapons[i];   // wróci do niej po specjalu
+                else ChangeWeapon(availableWeapons[i]);
             }
         }
     }
@@ -113,8 +126,7 @@ public class PlayerWeaponController : MonoBehaviour
                 spawnRotation
             );
 
-            // Po dodaniu skryptu pocisku odkomentuj poni¿sz¹ liniê:
-            // projectile.GetComponent<Projectile>()?.Initialize(currentWeapon.damage, currentWeapon.projectileSpeed);
+            projectile.GetComponent<PlayerProjectile>()?.Initialize(currentWeapon.damage, currentWeapon.projectileSpeed);
         }
     }
 
@@ -124,5 +136,62 @@ public class PlayerWeaponController : MonoBehaviour
 
         currentWeapon = newWeapon;
         Debug.Log($"Zmieniono broñ na: {currentWeapon.weaponName}");
+    }
+
+    /// <summary>W³¹cza broñ specjaln¹ na podany czas. Kolejny pickup przed³u¿a czas.</summary>
+    public void ActivateSpecial(float duration)
+    {
+        if (specialWeapon == null)
+        {
+            Debug.LogWarning("PlayerWeaponController: nie przypisano Special Weapon - atak specjalny pominiêty.");
+            return;
+        }
+
+        if (!IsSpecialActive) weaponBeforeSpecial = currentWeapon;   // zapamiêtaj tylko przy pierwszym
+        ChangeWeapon(specialWeapon);
+        specialTimer = Mathf.Max(specialTimer, duration);
+    }
+
+    /// <summary>Koñczy atak specjalny od razu i wraca do poprzedniej broni.</summary>
+    public void CancelSpecial()
+    {
+        if (!IsSpecialActive) return;
+        specialTimer = 0f;
+        if (weaponBeforeSpecial != null) ChangeWeapon(weaponBeforeSpecial);
+    }
+
+    private void UpdateSpecial()
+    {
+        if (!IsSpecialActive) return;
+        specialTimer -= Time.deltaTime;
+        if (specialTimer <= 0f)
+        {
+            specialTimer = 0f;
+            if (weaponBeforeSpecial != null) ChangeWeapon(weaponBeforeSpecial);
+        }
+    }
+
+    // Strza³ (spacja / lewy przycisk myszy) - dzia³a z nowym Input Systemem i ze starym Input Managerem
+    private bool IsFireHeld()
+    {
+#if ENABLE_INPUT_SYSTEM
+        bool key = Keyboard.current != null && Keyboard.current.spaceKey.isPressed;
+        bool mouse = Mouse.current != null && Mouse.current.leftButton.isPressed;
+        return key || mouse;
+#else
+        return Input.GetKey(KeyCode.Space) || Input.GetMouseButton(0);
+#endif
+    }
+
+    // Klawisze 1-9 do zmiany broni (index 0 = klawisz 1)
+    private bool NumberKeyPressed(int index)
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Keyboard.current == null) return false;
+        Key key = Key.Digit1 + index;
+        return Keyboard.current[key].wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(KeyCode.Alpha1 + index);
+#endif
     }
 }

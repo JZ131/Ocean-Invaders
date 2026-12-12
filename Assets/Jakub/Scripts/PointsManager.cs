@@ -72,6 +72,13 @@ public class PointsManager : MonoBehaviour
         return true;
     }
 
+    /// <summary>Ustawia dokładną liczbę punktów (np. przywrócenie stanu sprzed poziomu przy restarcie).</summary>
+    public void SetPoints(int value)
+    {
+        Points = Mathf.Max(0, value);
+        PointsChanged?.Invoke(Points);
+    }
+
     /// <summary>Np. przy nowej grze.</summary>
     public void ResetPoints()
     {

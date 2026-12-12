@@ -1408,7 +1408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 882e05755ec62c94f835e4ce521a1d86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 2557606863277180153, guid: 535bbb603843c2948a56fe69db5bb217, type: 3}
   firePoint: {fileID: 0}
   projectileDamage: 5
   projectileSpeed: 4

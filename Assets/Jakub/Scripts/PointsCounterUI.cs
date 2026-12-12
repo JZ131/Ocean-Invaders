@@ -9,7 +9,7 @@ using UnityEngine;
 public class PointsCounterUI : MonoBehaviour
 {
     [Tooltip("{0} zostanie zamienione na liczbę punktów.")]
-    [SerializeField] private string format = "Punkty: {0}";
+    [SerializeField] private string format = "Score: {0}";
 
     private TMP_Text label;
 
