@@ -2,14 +2,13 @@ using UnityEngine;
 
 /// <summary>
 /// Pocisk gracza. Leci w kierunku swojej osi Y (w górę, jeśli FirePoint nie jest obrócony),
-/// zadaje obrażenia rybom i (opcjonalnie) przebija bańki wrogów.
+/// zadaje obrażenia rybom. Pociski ryb (bańki) przelatuje bez zatrzymania.
 /// Dane (obrażenia, prędkość) ustawia PlayerWeaponController z WeaponData.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerProjectile : MonoBehaviour
 {
     [SerializeField] private float lifetime = 3f;          // potem znika (poza ekranem)
-    [SerializeField] private bool popsEnemyBubbles = true;  // przebija pociski ryb
 
     [Header("Domyślne (gdy nikt nie wywoła Initialize)")]
     [SerializeField] private int defaultDamage = 1;
@@ -55,18 +54,6 @@ public class PlayerProjectile : MonoBehaviour
             hit = true;
             enemy.TakeDamage(damage);
             Destroy(gameObject);
-            return;
-        }
-
-        if (popsEnemyBubbles)
-        {
-            EnemyProjectile bubble = other.GetComponentInParent<EnemyProjectile>();
-            if (bubble != null)
-            {
-                hit = true;
-                bubble.Pop();
-                Destroy(gameObject);
-            }
         }
     }
 }

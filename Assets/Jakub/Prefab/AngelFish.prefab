@@ -79,6 +79,7 @@ GameObject:
   - component: {fileID: 2018775101375205715}
   - component: {fileID: 1421868190460392904}
   - component: {fileID: -5925117187671422176}
+  - component: {fileID: 7350598858202942313}
   m_Layer: 0
   m_Name: AngelFish
   m_TagString: Enemy
@@ -103,6 +104,7 @@ Transform:
   - {fileID: 4149661407106468199}
   - {fileID: 1999139345546026245}
   - {fileID: 1088613103779683338}
+  - {fileID: 3154641750355533360}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8889529579024104426
@@ -308,6 +310,26 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   visual: {fileID: 0}
   minSpeed: 0.2
+--- !u!114 &7350598858202942313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3596378848932740047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 882e05755ec62c94f835e4ce521a1d86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
+  projectilePrefab: {fileID: 2557606863277180153, guid: 26ceb18c1aded3a408e6e138dec867c0, type: 3}
+  firePoint: {fileID: 3154641750355533360}
+  projectileDamage: 1
+  projectileSpeed: 4
+  fireInterval: 11
+  intervalJitter: 0.3
+  shootSound: {fileID: 8300000, guid: fd6cea94ddb921641be17093a94de7fc, type: 3}
+  shootVolume: 0.7
 --- !u!1 &5050535619151076906
 GameObject:
   m_ObjectHideFlags: 0
@@ -338,6 +360,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8467050733250310384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5287719098510434106
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3154641750355533360}
+  m_Layer: 0
+  m_Name: ShotPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3154641750355533360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5287719098510434106}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1492, y: -0.0224, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6849924075817518807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5880545383127297376
 GameObject:

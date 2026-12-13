@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/MainMenu.unity
     guid: bbdfe89fe0952ba44ab06592fd985e92
   - enabled: 1
-    path: Assets/Jakub/TestingScene.unity
+    path: Assets/Jakub/Level1.unity
     guid: de9cd6e4da431f748ace1acec16de690
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Lukasz/Upgrades.unity
     guid: 35ffae326891417e9d8db21fec809ec6
+  - enabled: 1
+    path: Assets/Jakub/Level2.unity
+    guid: c3cacdb20e20b874dbf100b716e95a0f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -19,7 +19,7 @@ public class UpgradeOffer
 // Stan jednej rozgrywki. Restart powtarza aktualny poziom z tymi samymi zakupami.
 public static class OceanRun
 {
-    public const string GameScene = "TestingScene";
+    public static string GameScene { get; private set; } = "Level1";
     public static int Completed { get; private set; }
     public static bool Finished { get; private set; }
     private static readonly HashSet<UpgradeType> owned = new HashSet<UpgradeType>();
@@ -27,15 +27,17 @@ public static class OceanRun
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void Reset()
     {
+        GameScene = "Level1";
         Completed = 0;
         Finished = false;
         owned.Clear();
     }
 
-    public static void Complete(int count)
+    public static void Complete(string nextScene)
     {
         Completed++;
-        Finished = Completed >= count;
+        Finished = string.IsNullOrEmpty(nextScene);
+        if (!Finished) GameScene = nextScene;
     }
 
     public static bool Has(UpgradeType effect) => owned.Contains(effect);

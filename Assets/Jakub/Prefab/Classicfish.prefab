@@ -143,6 +143,7 @@ GameObject:
   - component: {fileID: 1117425226173746041}
   - component: {fileID: 7830285025781878842}
   - component: {fileID: -100781731693658692}
+  - component: {fileID: -5904926268466865569}
   m_Layer: 0
   m_Name: Classicfish
   m_TagString: Enemy
@@ -164,6 +165,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4042956954103708436}
+  - {fileID: 6188963858558025447}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1317561873659852614
@@ -367,3 +369,54 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   visual: {fileID: 0}
   minSpeed: 0.2
+--- !u!114 &-5904926268466865569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6700718128185616990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 882e05755ec62c94f835e4ce521a1d86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
+  projectilePrefab: {fileID: 2557606863277180153, guid: 26ceb18c1aded3a408e6e138dec867c0, type: 3}
+  firePoint: {fileID: 6188963858558025447}
+  projectileDamage: 1
+  projectileSpeed: 4
+  fireInterval: 13
+  intervalJitter: 0.3
+  shootSound: {fileID: 8300000, guid: fd6cea94ddb921641be17093a94de7fc, type: 3}
+  shootVolume: 0.7
+--- !u!1 &8564113096623367783
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6188963858558025447}
+  m_Layer: 0
+  m_Name: ShotPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6188963858558025447
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8564113096623367783}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.194, y: -0.136, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1992973273869673721}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

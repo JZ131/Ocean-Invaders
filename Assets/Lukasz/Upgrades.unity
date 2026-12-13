@@ -790,7 +790,7 @@ MonoBehaviour:
     title: Triple shot
     description: "3 projectiles"
     price: 50
-    requiredLevel: 2
+    requiredLevel: 1
 --- !u!1 &961739749
 GameObject:
   m_ObjectHideFlags: 0

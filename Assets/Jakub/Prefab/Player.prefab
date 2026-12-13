@@ -262,7 +262,7 @@ MonoBehaviour:
   invulnerabilityTime: 1.5
   blinkInterval: 0.1
   spriteRenderer: {fileID: 0}
-  shieldVisual: {fileID: 0}
+  shieldVisual: {fileID: 4338094656427754406, guid: 2df6207e35d3381469b1e9e8e0f0ee15, type: 3}
   hitSound: {fileID: 0}
   deathSound: {fileID: 0}
   soundVolume: 1

@@ -291,7 +291,7 @@ MonoBehaviour:
   firePoint: {fileID: 254616630606875277}
   projectileDamage: 1
   projectileSpeed: 4
-  fireInterval: 4
+  fireInterval: 9
   intervalJitter: 0.3
   shootSound: {fileID: 8300000, guid: fd6cea94ddb921641be17093a94de7fc, type: 3}
   shootVolume: 0.7
