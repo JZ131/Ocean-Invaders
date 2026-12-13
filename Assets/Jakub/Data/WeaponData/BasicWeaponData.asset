@@ -18,6 +18,6 @@ MonoBehaviour:
   fireRate: 0.8
   damage: 1
   projectileSpeed: 12
-  projectileCount: 3
+  projectileCount: 1
   spreadAngle: 30
   shootSound: {fileID: 0}

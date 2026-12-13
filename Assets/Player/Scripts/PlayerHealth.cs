@@ -43,6 +43,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (!CompareTag("Player"))
             Debug.LogWarning("PlayerHealth: obiekt gracza nie ma tagu 'Player' - pociski ryb nie będą go trafiać.");
 
+        if (OceanRun.Has(UpgradeType.Life)) maxHealth++;
         CurrentHealth = maxHealth;
         if (shieldVisual != null) shieldVisual.SetActive(false);
     }

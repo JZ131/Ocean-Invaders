@@ -11,8 +11,12 @@ using UnityEngine.InputSystem;
 public class PlayerRocketLauncher : MonoBehaviour
 {
     [Header("Odblokowanie")]
-    [Tooltip("Na razie domyślnie odblokowana. Docelowo false i Unlock() z ulepszenia.")]
-    [SerializeField] private bool unlocked = true;
+    [SerializeField] private bool unlocked;
+
+    private void Start()
+    {
+        if (OceanRun.Has(UpgradeType.Rockets)) Unlock();
+    }
 
     [Header("Rakieta")]
     [SerializeField] private Rocket rocketPrefab;

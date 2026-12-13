@@ -1,23 +1,13 @@
-using UnityEngine;
-using UnityEngine.SceneManagement;
+﻿using UnityEngine;
 
 public class MainMenuManager : MonoBehaviour
 {
-    public void StartGame()
-    {
-        // Jako parametr f-cji nazwa glownej sceny gry
-        SceneManager.LoadScene("SampleScene");
-    }
+    public void StartGame() => OceanRun.NewGame();
 
     public void OpenOptions()
     {
         Debug.Log("Opening options");
     }
 
-    public void QuitGame()
-    {
-        Application.Quit();
-        Debug.Log("Game closed");
-    }
-
+    public void QuitGame() => Application.Quit();
 }

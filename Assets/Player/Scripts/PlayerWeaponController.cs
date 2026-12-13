@@ -88,6 +88,7 @@ public class PlayerWeaponController : MonoBehaviour
         }
 
         float safeFireRate = Mathf.Max(0.1f, currentWeapon.fireRate);
+        if (OceanRun.Has(UpgradeType.Speed)) safeFireRate *= 1.5f;
         nextFireTime = Time.time + (1f / safeFireRate);
 
         foreach (Transform firePoint in firePoints)
@@ -104,7 +105,8 @@ public class PlayerWeaponController : MonoBehaviour
 
     private void FireFromPoint(Transform firePoint)
     {
-        int count = Mathf.Max(1, currentWeapon.projectileCount);
+        int count = OceanRun.Has(UpgradeType.Triple) ? 3 : Mathf.Max(1, currentWeapon.projectileCount);
+        int damage = currentWeapon.damage + (OceanRun.Has(UpgradeType.Damage) ? 1 : 0);
 
         for (int i = 0; i < count; i++)
         {
@@ -126,7 +128,7 @@ public class PlayerWeaponController : MonoBehaviour
                 spawnRotation
             );
 
-            projectile.GetComponent<PlayerProjectile>()?.Initialize(currentWeapon.damage, currentWeapon.projectileSpeed);
+            projectile.GetComponent<PlayerProjectile>()?.Initialize(damage, currentWeapon.projectileSpeed);
         }
     }
 

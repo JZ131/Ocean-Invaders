@@ -164,7 +164,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 167517518}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6839963fdf4e8b644a107c6b9bce0aac, type: 3}
   m_Name: 
@@ -672,7 +672,7 @@ MonoBehaviour:
   rocketLauncher: {fileID: 0}
   healthText: {fileID: 2009840305}
   healthFormat: 'Health: {0}'
-  rocketGroup: {fileID: 0}
+  rocketGroup: {fileID: 167517518}
   rocketText: {fileID: 167517521}
   rocketReadyText: 'Rocket: Ready'
   rocketCooldownFormat: 'Rocket: {0:0.0} s'

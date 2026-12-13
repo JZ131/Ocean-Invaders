@@ -91,6 +91,9 @@ public class WaveManager : MonoBehaviour
 {
     public List<Wave> waves;
 
+    [Tooltip("Liczba fal na kolejnych poziomach. Po ostatnim wzorze lista fal zaczyna sie od nowa.")]
+    [SerializeField] private int[] wavesPerLevel = { 3, 6, 9 };
+
     [Tooltip("Przerwa po pokonaniu fali, zanim ruszy następna. 0 = od razu.")]
     [SerializeField] private float timeBetweenWaves = 1f;
     [SerializeField] private float spawnY = 6f;                 // wysokość spawnu nad ekranem
@@ -128,9 +131,14 @@ public class WaveManager : MonoBehaviour
 
     private IEnumerator RunWaves()
     {
-        for (int i = 0; i < waves.Count; i++)
+        bool campaign = gameObject.scene.name == OceanRun.GameScene;
+        var player = FindAnyObjectByType<PlayerHealth>();
+        if (waves == null || waves.Count == 0) yield break;
+        if (campaign && (wavesPerLevel == null || OceanRun.Completed >= wavesPerLevel.Length)) yield break;
+        int count = campaign ? Mathf.Max(1, wavesPerLevel[OceanRun.Completed]) : waves.Count;
+        for (int i = 0; i < count; i++)
         {
-            Wave wave = waves[i];
+            Wave wave = waves[i % waves.Count];
 
             WaveStarted?.Invoke(i);
             if (waveStartSound != null)
@@ -154,10 +162,12 @@ public class WaveManager : MonoBehaviour
             if (currentGroup != null) { Destroy(currentGroup.gameObject); currentGroup = null; }
 
             if (timeBetweenWaves > 0f) yield return new WaitForSeconds(timeBetweenWaves);
+            if (campaign && (player == null || player.IsDead)) yield break;
         }
 
-        Debug.Log("Wszystkie fale pokonane! Czas na ulepszenia.");
+        if (campaign) OceanRun.Complete(wavesPerLevel.Length);
         AllWavesCompleted?.Invoke();
+        if (campaign) UnityEngine.SceneManagement.SceneManager.LoadScene("Upgrades");
     }
 
     // ---------- spawn ----------
